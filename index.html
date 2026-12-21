@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101510">
+<title>Doce Momentos Únicos</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(ellipse at top,#243a2c,#101510 70%);
+ color:#f4f0e5;
+ font-family:Georgia,serif;
+ text-align:center;
+ padding:45px 18px;
+}
+header{max-width:650px;margin:30px auto 45px}
+.tag{color:#b7c99b;letter-spacing:4px;font:10px Arial}
+h1{font-size:clamp(35px,9vw,58px);font-weight:normal;margin:22px 0}
+.subtitle{color:#c3c6b9;font:14px Arial;line-height:1.8}
+.grid{
+ max-width:850px;margin:auto;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+.card{
+ min-height:150px;
+ border:1px solid #596b50;
+ border-radius:12px;
+ background:linear-gradient(145deg,#293b2c,#17221a);
+ padding:25px 10px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ cursor:pointer;
+ transition:.3s;
+}
+.card:active{transform:scale(.96)}
+.card:hover{border-color:#d4c28c;background:#344b37}
+.number{color:#c5b27b;font:11px Arial;letter-spacing:3px}
+.symbol{font-size:27px;margin:14px}
+.card h2{font-size:17px;font-weight:normal;margin:0}
+footer{margin:55px auto 15px;color:#929b8a;font:11px Arial;letter-spacing:2px}
+.modal{
+ display:none;position:fixed;inset:0;background:#000c;
+ align-items:center;justify-content:center;padding:20px;
+}
+.paper{
+ background:#f1eadb;color:#263126;padding:38px 25px;
+ max-width:430px;width:100%;border-radius:5px;
+ box-shadow:0 10px 50px #0008;
+}
+.paper h2{font-weight:normal;font-size:26px}
+.paper p{font:15px/1.9 Georgia,serif}
+.close{margin-top:20px;background:#263126;color:white;border:0;padding:12px 25px;border-radius:3px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="tag">UNA EXPERIENCIA ESPECIAL</div>
+<h1>Doce Momentos<br>Únicos</h1>
+<p class="subtitle">Hay momentos que merecen detener el tiempo.<br>Doce pequeños universos esperan ser descubiertos.</p>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<footer>DOCE MOMENTOS · UNA HISTORIA POR DESCUBRIR</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeCard()">
+<div class="paper">
+<div style="letter-spacing:3px;font:10px Arial;color:#78836d">UN MOMENTO PARA TI</div>
+<h2 id="title"></h2>
+<p id="message"></p>
+<button class="close" onclick="closeCard()">Cerrar</button>
+</div>
+</div>
+
+<script>
+const moments=[
+["El comienzo","Toda historia especial tiene un primer instante. Este es el nuestro."],
+["Una sonrisa","Hay sonrisas que hacen que un día ordinario se vuelva inolvidable."],
+["Los recuerdos","Algunos momentos permanecen incluso cuando el tiempo sigue avanzando."],
+["Una sorpresa","No todo lo bonito se anuncia. Algunas cosas simplemente suceden."],
+["La complicidad","Es maravilloso encontrar a alguien con quien compartir hasta el silencio."],
+["Un deseo","Que nunca falten razones para volver a ilusionarse."],
+["La distancia","A veces un pensamiento puede acercarnos más que mil palabras."],
+["La ternura","Los detalles pequeños también pueden guardar sentimientos enormes."],
+["La aventura","Todavía existen caminos llenos de historias por descubrir."],
+["La gratitud","Gracias por cada instante que merece ser recordado."],
+["Un instante","Detente un segundo. Lo bonito también está en el presente."],
+["El infinito","Hay momentos que no necesitan durar para convertirse en eternos."]
+];
+
+const grid=document.getElementById("grid");
+moments.forEach((m,i)=>{
+ const card=document.createElement("div");
+ card.className="card";
+ card.innerHTML=`<span class="number">MOMENTO ${String(i+1).padStart(2,"0")}</span><span class="symbol">✧</span><h2>${m[0]}</h2>`;
+ card.onclick=()=>openCard(i);
+ grid.appendChild(card);
+});
+function openCard(i){
+ document.getElementById("title").textContent=moments[i][0];
+ document.getElementById("message").textContent=moments[i][1];
+ document.getElementById("modal").style.display="flex";
+}
+function closeCard(){document.getElementById("modal").style.display="none"}
+</script>
+</body>
+</html>
