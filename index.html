@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5efe8">
 <title>Doce Momentos Únicos</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
@@ -29,7 +30,9 @@ body{
 }
 body:before{
  content:"";
- position:fixed;inset:0;pointer-events:none;
+ position:fixed;
+ inset:0;
+ pointer-events:none;
  opacity:.16;
  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
  z-index:5;
@@ -37,7 +40,8 @@ body:before{
 header{
  text-align:center;
  padding:75px 20px 55px;
- max-width:700px;margin:auto;
+ max-width:700px;
+ margin:auto;
 }
 .eyebrow{
  color:var(--rose);
@@ -141,20 +145,25 @@ footer{
  display:none;
  align-items:center;
  justify-content:center;
- padding:18px;
+ padding:14px;
  backdrop-filter:blur(5px);
 }
-.modal.show{display:flex;animation:fade .35s}
+.modal.show{
+ display:flex;
+ animation:fade .35s;
+}
 .letter{
- width:min(450px,100%);
- max-height:85vh;
+ width:min(570px,100%);
+ max-height:92vh;
  overflow-y:auto;
  background:#fbf7f0;
- padding:48px 30px 35px;
+ padding:42px 32px 32px;
  position:relative;
  text-align:center;
  box-shadow:0 25px 80px #0003;
  animation:letterIn .45s;
+ scrollbar-width:thin;
+ scrollbar-color:#d6b7ab transparent;
 }
 .letter:before{
  content:"";
@@ -170,63 +179,66 @@ footer{
 }
 .letter h2{
  font-family:'Cormorant Garamond',serif;
- font-size:37px;
+ font-size:clamp(31px,7vw,39px);
  font-weight:400;
+ line-height:1.05;
  color:var(--wine);
- margin:25px 0 12px;
+ margin:22px 0 15px;
 }
 .letter .decoration{
  color:#c59b91;
  font-size:24px;
 }
-.letter p{
- font-family:'Cormorant Garamond',serif;
- font-size:21px;
- line-height:1.65;
- color:#65534b;
- margin:20px 0 28px;
-}
 .audio-player{
  position:relative;
  z-index:1;
- margin:25px auto 25px;
- padding:18px 16px;
+ margin:22px auto 30px;
+ padding:17px 18px 15px;
  max-width:340px;
- background:#f5eee7;
- border:1px solid #e8d9ce;
+ background:linear-gradient(145deg,#f8f1eb,#f2e9e1);
+ border:1px solid #e6d6cb;
+ border-radius:3px;
+ box-shadow:0 5px 18px #795b4909;
 }
 .audio-label{
  font-size:9px;
- letter-spacing:2px;
+ letter-spacing:2.2px;
  color:#a18a80;
  text-transform:uppercase;
- margin-bottom:7px;
+ margin-bottom:6px;
 }
 .audio-title{
  font-family:'Cormorant Garamond',serif;
- font-size:20px;
+ font-size:22px;
  color:var(--wine);
- margin-bottom:15px;
+ margin-bottom:13px;
 }
 .audio-controls{
  display:flex;
  align-items:center;
  justify-content:center;
- gap:12px;
+ gap:13px;
 }
 .play-button{
- width:39px;
- height:39px;
+ width:41px;
+ height:41px;
  flex-shrink:0;
  border:1px solid #c9a9a0;
  border-radius:50%;
- background:transparent;
+ background:#fbf7f0;
  color:var(--wine);
  font-size:15px;
  cursor:pointer;
+ transition:background .25s,transform .25s;
 }
-.play-button:hover{background:#eadbd3}
-.progress-area{flex:1;min-width:0}
+.play-button:hover{
+ background:#eadbd3;
+ transform:scale(1.05);
+}
+.progress-area{
+ flex:1;
+ min-width:0;
+}
 .progress{
  width:100%;
  height:3px;
@@ -238,14 +250,28 @@ footer{
  justify-content:space-between;
  font-size:9px;
  color:#a18a80;
- margin-top:5px;
+ margin-top:6px;
 }
 .audio-status{
  font-size:10px;
  color:#9b8980;
- margin-top:12px;
+ margin-top:11px;
  line-height:1.5;
  min-height:15px;
+}
+.letter-message{
+ position:relative;
+ z-index:1;
+ text-align:left;
+ margin:25px auto 30px;
+ max-width:470px;
+}
+.letter-message p{
+ font-family:'Cormorant Garamond',serif;
+ font-size:20px;
+ line-height:1.55;
+ color:#65534b;
+ margin:0 0 19px;
 }
 .close{
  position:relative;
@@ -264,7 +290,10 @@ footer{
  from{opacity:0;transform:translateY(15px)}
  to{opacity:1;transform:translateY(0)}
 }
-@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fade{
+ from{opacity:0}
+ to{opacity:1}
+}
 @keyframes letterIn{
  from{opacity:0;transform:translateY(15px) scale(.97)}
  to{opacity:1;transform:translateY(0) scale(1)}
@@ -274,8 +303,15 @@ footer{
  .card{min-height:205px}
  header{padding-top:95px}
 }
+@media(max-width:420px){
+ .letter{padding:38px 23px 28px}
+ .letter-message p{font-size:19px;line-height:1.52}
+}
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;transition:none!important}
+ *,*:before,*:after{
+  animation:none!important;
+  transition:none!important;
+ }
 }
 </style>
 </head>
@@ -303,28 +339,40 @@ footer{
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeCard()">
  <article class="letter">
+
   <div class="num" id="letterNum"></div>
   <div class="decoration">❧</div>
   <h2 id="letterTitle"></h2>
-  <div style="width:35px;height:1px;background:#d6b7ab;margin:auto"></div>
-  <p id="letterMessage"></p>
 
+  <div style="width:35px;height:1px;background:#d6b7ab;margin:auto"></div>
+
+  <!-- REPRODUCTOR AL PRINCIPIO DE LA CARTA -->
   <div class="audio-player">
    <div class="audio-label">Una canción para este momento</div>
    <div class="audio-title" id="audioTitle"></div>
 
    <div class="audio-controls">
-    <button class="play-button" id="playButton" onclick="togglePlayback()" aria-label="Reproducir o pausar">▶</button>
+    <button class="play-button" id="playButton"
+      onclick="togglePlayback()" aria-label="Reproducir o pausar">▶</button>
+
     <div class="progress-area">
-     <input class="progress" id="progress" type="range" min="0" max="100" value="0" step="0.1">
+     <input class="progress" id="progress" type="range"
+      min="0" max="100" value="0" step="0.1">
+
      <div class="time-row">
       <span id="currentTime">0:00</span>
       <span id="duration">0:00</span>
      </div>
     </div>
    </div>
-   <div class="audio-status" id="audioStatus">Preparando tu canción...</div>
+
+   <div class="audio-status" id="audioStatus">
+    Preparando tu canción...
+   </div>
   </div>
+
+  <!-- TEXTO DE LA CARTA DESPUÉS DEL REPRODUCTOR -->
+  <div class="letter-message" id="letterMessage"></div>
 
   <button class="close" onclick="closeCard()">CERRAR CARTA</button>
  </article>
@@ -334,23 +382,205 @@ footer{
 
 <script>
 const moments=[
- ["El comienzo","Toda historia especial tiene un primer instante. A veces no sabemos lo importante que será hasta que miramos atrás y descubrimos todo lo que nació de aquel momento."],
- ["Una sonrisa","Existen sonrisas que tienen la capacidad de cambiar el rumbo de un día. De esas que permanecen en la memoria incluso cuando ya no estamos mirando."],
- ["Los recuerdos","El tiempo sigue su camino, pero algunos recuerdos encuentran la manera de quedarse. Son pequeños fragmentos de vida que siempre merecen un lugar especial."],
- ["Una sorpresa","Lo inesperado también tiene su encanto. A veces, los momentos más bonitos llegan sin anunciarse y terminan convirtiéndose en historias inolvidables."],
- ["La complicidad","Qué bonito es encontrar a alguien con quien compartir conversaciones interminables, silencios cómodos y esas pequeñas cosas que no necesitan explicación."],
- ["Un deseo","Hay deseos que guardamos en silencio y que, aun sin saber cuándo llegarán, nos recuerdan que siempre existe algo bonito por descubrir."],
- ["La distancia","No todos los sentimientos necesitan estar cerca para hacerse presentes. Hay personas que aparecen en nuestros pensamientos incluso en los días más ocupados."],
- ["La ternura","La ternura vive en los detalles pequeños: una palabra, una mirada, un gesto inesperado. Es ahí donde muchas veces se esconden las cosas más bonitas."],
- ["La aventura","Todavía quedan lugares por descubrir, historias por escribir y momentos que no conocemos. La vida siempre guarda alguna página en blanco."],
- ["La gratitud","Agradecer también es una forma de recordar. Es reconocer que ciertos instantes, por pequeños que parezcan, han dejado algo especial en nosotros."],
- ["Un instante","Detente un momento. Respira. Mira a tu alrededor. A veces olvidamos que el presente también puede convertirse en uno de nuestros recuerdos favoritos."],
- ["El infinito","Quizá no todos los momentos están destinados a durar para siempre. Algunos simplemente llegan para recordarnos que hay instantes que valen muchísimo."]
+{
+ title:"El brillo de aquel primer instante",
+ paragraphs:[
+`Hay personas que llegan a nuestra historia mucho antes de que sepamos el lugar que van a ocupar en ella. Tú llegaste así.`,
+`Recuerdo aquella primera vez que te vi, en 2017. Por entonces yo estaba en el Ejército, tenía otra apariencia, otra etapa de mi vida y, como cualquier muchacho, disfrutaba de llamar la atención. Pero aquella vez ocurrió algo que nunca había experimentado de esa manera: te vi y quedé flechado.`,
+`Me pareciste hermosa. Perfecta. No sabía cómo eras, cómo reías, qué cosas te hacían feliz ni qué escondías detrás de aquellos ojos que tanto me cautivaron. Apenas te había visto de lejos, pero tu rostro se quedó guardado en mi memoria.`,
+`Esa noche hice algo que quizá nunca imaginaste: le pedí a Dios que me permitiera volver a verte una vez más. Y lo repetí cada noche, hasta que llegó aquel 2018 en el que volví a encontrarte. Desde aquella primera vez dejé de buscar la atención de otras mujeres; ninguna otra mirada volvió a despertar en mí aquel interés que antes disfrutaba recibir. No porque supiera quién llegarías a ser para mí, sino porque, de alguna manera, sentía que debía conocerte.`,
+`Siempre he dicho que no eres solamente el amor de mi vida, sino el amor de mi eternidad. Y quiero que entiendas por qué esa frase significa tanto para mí. Dentro de nuestras creencias existe la idea de que nuestra existencia no comenzó aquí, que hubo un antes de esta vida que nuestros recuerdos terrenales no alcanzan a explicar. Y quizá por eso, cuando pienso en ti, me gusta imaginar que mi amor no nació el día que te vi por primera vez; que aquel encuentro fue simplemente el momento en que mis ojos pudieron reconocer a alguien a quien, en lo más profundo de mi fe, siento que ya amaba desde la preexistencia.`,
+`No sé cómo explicar algo así sin que las palabras se queden pequeñas. Solo sé que, desde aquella primera vez, hubo algo en ti que permaneció conmigo incluso cuando todavía no formabas parte de mis días.`,
+`Todavía no conocía tu historia, pero ya tenía una petición guardada en mis oraciones: volver a verte. Y sin saberlo, aquel deseo estaba a punto de convertirse en una de las historias más importantes de mi vida.`
+]
+},
+{
+ title:"El abrazo que había esperado",
+ paragraphs:[
+`Hay esperas que parecen interminables, pero que adquieren sentido cuando finalmente llega aquello que tanto anhelábamos.`,
+`Recuerdo el día que volví a verte después de tanto tiempo. Te distinguí desde lejos y, aunque intenté disimularlo, por dentro estaba hecho un desastre. Buscaba la manera de llamar tu atención, mientras los nervios me revolvían el estómago hasta hacerme sentir que iba a vomitar. Tenía tantas ganas de acercarme, tomarte entre mis brazos y llenarte de besos que por un instante parecía que todo lo demás había dejado de existir.`,
+`Pero había algo que debía respetar: todavía no te habían relevado de tu llamamiento como misionera. Así que aquel beso que tanto quería darte tuvo que quedarse guardado para otro momento. En cambio, pude abrazarte. Y vaya abrazo...`,
+`Nos quedamos así durante un par de minutos, aunque para mí fueron una hermosa eternidad. Te abracé con todas mis fuerzas y, mientras te tenía entre mis brazos, sentí algo que difícilmente podré explicar con palabras: tenía conmigo aquello que tantas noches le había pedido a Dios que me permitiera volver a encontrar.`,
+`Quizá no lo sabías, pero aquel abrazo significó muchísimo más que volver a encontrarte. Era volver a mirar de cerca a aquella muchacha que se había quedado grabada en mi memoria desde 2017. Era comprobar que aquella petición que repetía en mis oraciones había tenido una respuesta: volver a verte, volver a abrazarte y tenerte, aunque fuera por un instante, cerquita de mí.`,
+`Y si alguna vez me preguntaran cuál ha sido uno de los abrazos más bonitos de mi vida, no tendría que pensarlo demasiado. Fue ese. Porque durante aquellos minutos no necesitaba nada más: estaba abrazando a la persona a la que tanto había esperado.`
+]
+},
+{
+ title:"Volver a comenzar",
+ paragraphs:[
+`Durante mucho tiempo había imaginado cómo sería tenerte en mi vida de una manera distinta. Ya no solamente como aquella muchacha que me había cautivado desde lejos, ni como la amiga con la que compartía conversaciones y sentimientos, sino como la persona a quien pudiera llamar mi novia.`,
+`Y cuando finalmente llegó ese momento, nuestra historia comenzó de una manera muy nuestra: a escondidas. Jajaja. Tu familia probablemente no habría estado de acuerdo con que tuvieras novio tan pronto, así que decidimos guardar nuestro pequeño secreto durante aquel primer año. Quizá no era la manera más convencional de comenzar una relación, pero para mí tenía algo extraordinario: por fin estábamos juntos.`,
+`Recuerdo que el primer paso lo di con aquel anillo que te había llevado desde Panamá. No era solamente un objeto que quería entregarte; representaba algo que llevaba mucho tiempo guardando dentro de mí. Y aunque fui yo quien se atrevió a dar aquel paso, el primer beso me lo diste tú. Todavía puedo decirlo sin dudar: fue el mejor beso de mi vida.`,
+`Me enamoré de ti con una intensidad que probablemente ni yo mismo sabía explicar. Tanto que, cuando finalmente comenzamos nuestra relación frente a frente, apenas habían pasado seis meses y yo ya estaba hablándote de casarnos por lo civil, ¡hasta a escondidas quería hacerlo! Jajaja. Mientras otros apenas comenzaban a descubrir cómo sería su noviazgo, yo ya estaba imaginando una vida entera contigo.`,
+`Pero hay algo que quiero que sepas: desde mucho antes de tener un anillo, un beso o el título de novios, ya te consideraba mi ayuda idónea. No porque creyera que necesitabas ser perfecta, sino porque desde jóvenes tu presencia me impulsaba a ser una mejor persona. Había algo en ti que despertaba en mí el deseo de crecer, de mejorar y de convertirme en alguien capaz de construir algo bonito a tu lado.`,
+`Y así comenzó aquella etapa que tantas veces había imaginado. No éramos una historia perfecta, ni dos personas que supieran todas las respuestas. Éramos tú y yo, aprendiendo a querernos de una manera diferente, descubriendo lo que significaba elegirnos y comenzando a escribir una historia que, al menos para mí, siempre había tenido un lugar especial en mis sueños.`
+]
+},
+{
+ title:"La vida que imaginábamos juntos",
+ paragraphs:[
+`Una de las cosas que más disfrutaba de nosotros era descubrir que podíamos pasar horas hablando de un futuro que todavía no existía, pero que en nuestra imaginación ya tenía tantos detalles. Hablábamos de lo que queríamos llegar a ser, de hacia dónde queríamos caminar y de todas esas cosas que dos personas verdaderamente enamoradas empiezan a imaginar cuando dejan de pensar solamente en el presente.`,
+`Hablábamos de nuestra boda, de nuestra vida juntos y de todo lo que algún día queríamos construir. Me gustaba escucharte hablar de esos planes porque, mientras lo hacías, yo podía imaginarte en cada uno de ellos. No se trataba únicamente de querer estar contigo; quería compartir contigo todo aquello que todavía nos faltaba vivir.`,
+`Y, por supuesto, nuestra historia tenía su lado bastante cómico. Jajaja. Como todavía no podíamos decir abiertamente que teníamos novio, desarrollamos nuestras propias estrategias para conseguir vernos. Todavía recuerdo aquella frase que tantas veces utilizamos: «Tú di que vas a una entrevista y ya luego vemos qué nos inventamos». Jajajaja. Yo buscaba la manera de sacarte de casa, te pagaba los taxis y entre los dos encontrábamos la forma de convertir cualquier salida en una oportunidad para estar juntos. ¡Quién diría que nuestro amor necesitaría tantas entrevistas de trabajo!`,
+`Lo bonito era que ambos participábamos de aquella complicidad. No era solamente encontrar la manera de vernos, era saber que los dos estábamos haciendo lo posible por compartir un ratito más. Y cada encuentro, por sencillo que pareciera, se convertía en una pequeña victoria de nuestra historia.`,
+`Siempre te dije que había nacido para amarte. Y creo que una parte de mí encontraba la manera de demostrarlo en las cosas más cotidianas: si algo te dolía, quería sobarte; si te cansabas de caminar, quería cargarte; si necesitabas algo, buscaba cómo conseguirlo. Me gustaba cuidarte, consentirte, molestarte y encontrar cualquier excusa para hacerte reír. Mi manera de quererte estaba llena de detalles, de caricias y de esas pequeñas ocurrencias que solamente nosotros entendíamos.`,
+`También teníamos nuestros propios inventarios de compañerismo. Tomábamos aquella costumbre que conocíamos de nuestras misiones y la llevábamos a nuestra relación: conversábamos sobre las cosas que nos hacían discutir, reconocíamos en qué podíamos mejorar y nos proponíamos metas para tratarnos mejor. Me parece bonito recordarlo porque, incluso entonces, queríamos aprender a ser mejores compañeros. No solamente queríamos estar juntos; queríamos aprender a estar bien juntos.`,
+`Pero hubo algo que hizo que todo aquello se sintiera todavía más real: el día en que finalmente hablamos con tus papás y pude llegar a verte a tu casa sin tener que inventar una entrevista de trabajo. Jajaja. Por fin podíamos compartir un espacio sin tantas maniobras, y para mí aquello significaba que estábamos dando un paso más en la vida que tanto habíamos imaginado.`,
+`Cuando pienso en nosotros, recuerdo que fuimos una pareja que soñó, planeó, conspiró para conseguir unas horas juntos y encontró felicidad en cosas que quizá para otros eran insignificantes. Y me gusta pensar que, entre tantos planes para nuestro futuro, también fuimos construyendo algo muy nuestro: una complicidad que tenía su propio lenguaje.`
+]
+},
+{
+ title:"La niña que también merecía amor",
+ paragraphs:[
+`Hay algo que siempre quise hacer por ti: amarte en todas las etapas de tu vida, incluso en aquellas que existieron mucho antes de que yo llegara.`,
+`Recuerdo cuando me contaste que, durante tu niñez, casi no habías tenido juguetes y que aquella muñeca que alguna vez recibiste era uno de los pocos recuerdos que conservabas de esa etapa. No sé si fue tu mamá o tu abuelita quien te la regaló, pero sí recuerdo lo que despertó en mí escucharte contar aquella historia.`,
+`Cerca de uno de nuestros aniversarios de mes decidí regalarte una muñeca. Creo que era una Barbie, aunque debo confesar que mi talento para esas cosas dejaba muchísimo que desear. Jajajaja. No sabía cómo peinarla ni conseguía encontrarle una combinación de ropa que me convenciera, así que terminé necesitando la ayuda de mi hermana para resolver semejante misión.`,
+`Pero lo que más recuerdo no es la muñeca, sino tu reacción. Tus ojitos comenzaron a ponerse vidriosos y, con esa sensibilidad tan tuya, te emocionaste hasta comenzar a llorar. En ese instante comprendí que aquel pequeño regalo significaba mucho más de lo que podía imaginar cuando lo compré.`,
+`No quería simplemente regalarte un juguete. Quería consentir a esa niña que alguna vez tuvo tan poquito, darle un detalle que le recordara que también merecía recibir cosas bonitas, que alguien podía pensar en ella y buscar maneras de hacerla feliz. Quería llenar de amor a esa pequeña Mónica, así como me encantaba llenar de amor a la mujer adolescente de la que me había enamorado.`,
+`Y cuando imaginaba nuestro futuro, también pensaba en eso. Recuerdo que te prometía que me rajaría el lomo trabajando para que algún día pudieras ser una mamita presente, para que nuestros hijos crecieran sintiendo ese amor y esa compañía que tanto merecían, y que no tuvieran que experimentar las carencias afectivas que tú habías conocido durante tu infancia. No quería que tuvieras que renunciar a tus sueños ni a la maternidad que imaginábamos por tener que preocuparte por todo lo demás.`,
+`Quizá nunca encontré las palabras perfectas para explicártelo, pero muchos de mis detalles nacían de un mismo deseo: que te sintieras amada en todas tus versiones. Que pudieras ser la mujer que soñaba, la adolescente que disfrutaba de sus ocurrencias y también aquella niña que merecía recibir una muñeca, emocionarse y llorar de felicidad.`,
+`Porque para mí amarte también significaba eso: no solamente enamorarme de la mujer que tenía frente a mí, sino querer con la misma ternura a la niña que alguna vez fuiste. Esa pequeña que también merecía recibir flores, regalos, sorpresas, abrazos y todas esas cosas bonitas que hacen sentir especial a alguien. Y aunque no podía regresar el tiempo para darle todo aquello que quizá le hizo falta, sí podía procurar que, de ahí en adelante, nunca le faltaran motivos para sentirse querida. Porque cuando te decía que quería consentirte, también hablaba de esa pequeña Mónica que vivía dentro de ti y a la que yo quería llenar de amor.`
+]
+},
+{
+ title:"Lo que no supe cuidar",
+ paragraphs:[
+`Hay cosas que uno comprende demasiado tarde. No porque nunca hayan estado frente a sus ojos, sino porque a veces el miedo hace tanto ruido que termina impidiéndonos escuchar lo que realmente importa.`,
+`Yo anhelaba casarme contigo. Quería hacerlo, imaginaba nuestra boda y deseaba construir aquella vida de la que tantas veces hablamos. Pero había algo dentro de mí que no me permitía avanzar: un miedo enorme a dejar a mi familia, especialmente a mi mamá y a mis hermanos, sintiendo que los abandonaba.`,
+`No era simplemente que no quisiera dejar sola a mi mamá. Mis hermanos todavía eran muy pequeños y yo sentía una responsabilidad económica y emocional hacia ellos. Me preocupaba qué pasaría si algún día ya no podían contar conmigo de la misma manera. Intenté explicártelo, pero hoy reconozco que lo hice por encima, sin la claridad necesaria para que pudieras comprender lo que realmente pasaba por mi cabeza. Y mientras yo creía estar explicando mis temores, tú podías estar escuchando algo muy distinto: que nunca estaría dispuesto a elegir una vida contigo.`,
+`No quiero utilizar ese miedo como excusa. Porque, aunque mis intenciones fueran otras, mis decisiones pudieron hacerte sentir que siempre habría algo por encima de ti, que nuestro futuro tendría que esperar indefinidamente y que yo nunca terminaría de dar el paso que tanto deseabas. Y eso es algo que me duele reconocer, porque la mujer con quien tanto anhelaba construir una familia terminó alejándose precisamente por uno de los miedos que no supe resolver.`,
+`También hubo otras cosas que no cuidé como debía. Recuerdo que en ocasiones trataba con mucho cariño a mis amigas y no fui consciente de que algunas de mis expresiones podían hacerte sentir que el lugar que ocupabas en mi corazón también estaba disponible para otras personas. Recuerdo especialmente aquella vez que le dije «te amo» a una compañera del trabajo. Para mí no tenía un significado romántico; era una expresión de cariño que utilizaba sin pensar demasiado en cómo podía interpretarse. Ella era lesbiana y yo nunca tuve sentimientos amorosos por ella, pero tampoco me tomé el tiempo de explicártelo como correspondía. Me quedé con mi propia explicación, mientras tú te quedaste con una situación que te había lastimado. Y hoy entiendo que no bastaba con que yo supiera lo que sentía: también debía cuidar la manera en que te lo hacía sentir.`,
+`No quiero que leas esto pensando que estoy enumerando mis errores para conseguir que me perdones. Te lo escribo porque he tenido que mirar de frente aquellas cosas que antes no supe reconocer. Porque amar a alguien no consiste únicamente en tener buenas intenciones, sino también en procurar que esa persona se sienta segura, respetada y elegida.`,
+`Con el tiempo he comprendido algo que antes me costaba aceptar: mi familia no necesita que permanezca atado a ellos para siempre. Mi mamá y mis hermanos también tienen que crecer, construir sus propias vidas y aprender a caminar sin depender de que yo esté presente para resolverlo todo. Puedo seguir amándolos, acompañándolos y siendo parte de sus vidas sin renunciar a construir la mía.`,
+`Y hay una verdad que hoy tengo mucho más clara que antes: quiero formar una familia, quiero compartir mi vida y quiero hacerlo con la mujer a la que verdaderamente amo. No debí permitir que mis temores hablaran más fuerte que mis decisiones, ni hacerte sentir que esperaras por un futuro que yo mismo decía desear.`,
+`Quizá una de las lecciones más difíciles que me ha dejado nuestra historia es entender que no basta con imaginar una vida bonita junto a alguien. También hay que tener el valor de construirla, de tomar decisiones y de cuidar a la persona que está caminando a nuestro lado.`,
+`Porque yo sí quería aquella vida contigo. Y debí hacer mucho más para que nunca tuvieras que preguntarte si realmente te estaba eligiendo.`
+]
+},
+{
+ title:"Aquellos momentos que quisiera volver a vivir",
+ paragraphs:[
+`A veces pienso que los recuerdos más bonitos de una historia no siempre son los acontecimientos extraordinarios. Muchas veces son esos momentos sencillos que, mientras sucedían, parecían cualquier otro día, pero que con el tiempo terminan convirtiéndose en pequeños tesoros.`,
+`Cuando pienso en ti, recuerdo tu risa. Esa manera tan tuya de intentar contenerla, tapándote la boca, como si quisieras evitar que se notara lo mucho que te divertía algo. Recuerdo tus ojitos cuando te daba un beso en la frente y los cerrabas suavemente. También aquellas veces en las que me pedías: «Dame mi bendición de besos», y yo comenzaba a llenarte la carita de besos, como si realmente estuviera dándote una bendición. Eran detalles pequeñitos, pero para mí tenían una felicidad enorme.`,
+`Y cómo olvidar nuestras ocurrencias. Jajajaja. Todavía me da risa recordar aquellas veces que metía mi lengua en tu nariz, solamente para demostrarte que no había nada de ti que pudiera darme asco. Lo mejor fue que después terminaste aprovechándote de aquella demostración de amor cuando me decías: «Amor, limpiame mi naricita porque tengo moquitos». Y los dos nos reíamos con aquella complicidad que solamente nosotros entendíamos.`,
+`También recuerdo aquella serenata que organizamos con Soto. Un día se nos ocurrió preparar la sorpresa y terminé cantándote *Can't Help Falling in Love*, de Elvis Presley, mientras él me acompañaba con su saxofón. La lluvia decidió formar parte del espectáculo y, por supuesto, las cosas no podían salir completamente tranquilas. Entre la preocupación por el carro de Soto, tu hermano que casi le pincha las llantas con un cuchillo y aquel intento de robo mientras él tocaba, aquello terminó convirtiéndose en una historia que difícilmente podría inventarse. Jajajaja. ¡Una serenata romántica con lluvia, saxofón y una producción digna de película de acción!`,
+`Pero hay algo de aquella noche que recuerdo con especial cariño: tus ojitos cristalinos al ver el enorme ramo de rosas multicolores que había preparado para ti. Lo hice yo mismo, pensando en sorprenderte y en regalarte algo tan bonito como lo que quería expresar con aquel detalle. Aunque, como dato curioso, terminé pinchándome un montón de veces con las espinas mientras lo preparaba. Jajajaja. Supongo que hasta las rosas quisieron poner a prueba mi romanticismo aquella noche. Pero verte así, con tus ojitos llenos de emoción, hizo que cada pinchazo valiera la pena. Porque lo que más quería era contemplar esa expresión tuya al descubrir cuánto había disfrutado preparando aquella sorpresa.`,
+`Pero, detrás de todas esas anécdotas, había algo que disfrutaba muchísimo: verte feliz. Me gustaba encontrar maneras de sorprenderte, hacerte reír y convertir cualquier día ordinario en un recuerdo especial. No necesitábamos grandes viajes ni ocasiones importantes para disfrutar de estar juntos. A veces bastaba una conversación, una caminata, un beso inesperado o alguna tontería que terminaba haciéndonos reír durante horas.`,
+`Hoy me doy cuenta de que muchas de las cosas que más extraño no son necesariamente los grandes acontecimientos, sino la suma de todos esos pequeños momentos. Tu risa, tus gestos, tus ocurrencias, nuestras bromas y esa manera tan particular que teníamos de convertir cualquier situación en algo nuestro.`,
+`Si pudiera volver a visitar algunos instantes de nuestra historia, seguramente elegiría muchos de esos días que en su momento parecían tan normales. No para cambiarles nada, sino para disfrutarlos un poquito más, prestar atención a cada detalle y guardar todavía mejor esas escenas que hoy recuerdo con tanto cariño.`,
+`Porque hay recuerdos que no necesitan durar cien años para permanecer toda una vida. Y los que construí contigo tienen un lugar muy especial en la mía.`
+]
+},
+{
+ title:"Un cariño con nombre propio",
+ paragraphs:[
+`Hay cariños que terminan teniendo su propio idioma. No necesitan grandes explicaciones porque se construyen con palabras, apodos, bromas y pequeñas ocurrencias que, para cualquier otra persona, quizá no significan demasiado, pero que para quienes las comparten guardan una historia entera.`,
+`Contigo descubrí ese idioma. Teníamos nuestras maneras particulares de demostrarnos cariño, de molestarnos y de hacernos reír. A veces bastaba una palabra, una mirada o alguno de esos apodos que solamente nosotros entendíamos para que apareciera esa complicidad tan nuestra.`,
+`Y hablando de apodos, no puedo dejar fuera a mi querida «churrito crudo». Jajajaja. Todavía me parece curioso cómo algunas palabras terminan convirtiéndose en una manera tan especial de llamar a alguien. No era solamente un apodo gracioso; era una de esas pequeñas expresiones que hacían que nuestro cariño tuviera una identidad propia.`,
+`Pero si hablamos de nombres, hay una historia que todavía me provoca una carcajada.`,
+`Recuerdo que estaba acostado en mi cama, hablando contigo por teléfono, cuando te confesé que, al orar por ti, decía tu nombre completo: «Mónica Sofía Pérez Cordero». Lo decía con toda la naturalidad del mundo, convencido de que conocía perfectamente el nombre de la mujer por la que estaba orando.`,
+`Entonces te reíste y me dijiste: «Tengo algo que decirte, no me llamo Sofía, es Patricia».`,
+`¡JAJAJAJA! Recuerdo que me reí muchísimo y te dije que no te creía. Pero tú, muy segura de tu confesión, me respondiste que me mandarías una fotografía de tu DPI. Y efectivamente, unos minutos después llegó la prueba documental de semejante engaño. Jajajaja.`,
+`Me levanté de la cama, te volví a llamar y, entre risas y nervios, te solté: «¿Cómo pudiste mantenerme engañado, PATRICIA?». Tú me explicaste que nunca te había gustado Patricia y que siempre te había gustado Sofía. Y yo, con una seguridad jurídica que no correspondía en absoluto a la etapa de nuestra relación, te respondí: «Tienes la suerte de que te casarás con un futuro abogado. Yo te cambiaré tu nombre si así lo quieres». ¡Y ni siquiera éramos novios! Jajajaja.`,
+`Ahora que lo recuerdo, me hace gracia pensar que ya estaba hablando de casarme contigo cuando todavía ni siquiera habíamos comenzado formalmente nuestra historia. Pero también me gusta recordar esas conversaciones porque muestran algo que disfrutaba muchísimo de nosotros: podíamos hablar de cualquier cosa, reírnos de cualquier tontería y convertir una conversación ordinaria en un recuerdo que permanecería durante años.`,
+`Creo que eso también era parte de mi manera de quererte: encontrar motivos para sonreír contigo, inventar palabras que fueran solamente nuestras y hacerte sentir que tenías un lugar especial en mis días. No todo tenía que ser una sorpresa enorme o una declaración romántica. A veces, el cariño estaba escondido en la manera de llamarte, en una broma repetida o en una conversación que se alargaba porque ninguno quería colgar.`,
+`Y si algo me gustaría que supieras es que sigo guardando con muchísimo cariño esas pequeñas partes de nuestra historia. Porque entre tantas cosas que vivimos, también construimos un lenguaje propio, lleno de ocurrencias, ternura y momentos que todavía consiguen sacarme una sonrisa.`,
+`Pero hay algo más que me dejó aquella anécdota y que quizá nunca te había explicado de esta manera: tú me enseñaste, sin siquiera proponértelo, y fuiste mi prueba de que Dios sí conoce nuestros corazones y nuestras mentes. Porque, aunque durante tanto tiempo estuve orando por «Mónica Sofía Pérez Cordero» y no por tu nombre verdadero, tu rostro estaba presente en mi mente y tú estabas en mi corazón en cada una de aquellas oraciones. Y aun cuando no pronunciaba tu nombre con exactitud, Dios sabía perfectamente de quién le estaba hablando. De alguna manera, me permitió volver a coincidir contigo, con aquella muchacha que tanto deseaba volver a ver.`,
+`Así que, aunque durante un tiempo haya orado por una Mónica Sofía que en realidad era Mónica Patricia, hay algo que nunca estuvo equivocado: sabía perfectamente a quién estaba buscando mi corazón.`
+]
+},
+{
+ title:"No quiero volver a ser quien te lastimó",
+ paragraphs:[
+`Hay momentos en los que recordar nuestra historia también significa tener el valor de reconocer las partes que no fueron bonitas. Porque sería injusto hablar de todo lo que vivimos, de cuánto nos quisimos y de los sueños que construimos, sin reconocer que también hubo momentos en los que terminamos haciéndonos daño.`,
+`Durante mucho tiempo me concentré en lo que sentía por ti, en lo mucho que quería estar contigo y en todas las cosas que imaginaba para nuestro futuro. Pero hoy entiendo que sentir amor por alguien no garantiza que siempre sepamos amarlo de la manera correcta. A veces podemos tener las mejores intenciones y, aun así, terminar lastimando precisamente a la persona que más queremos cuidar.`,
+`Sé que hubo ocasiones en las que mis palabras, mis decisiones y mis actitudes te hicieron daño. También sé que algunas de esas heridas no desaparecen simplemente porque uno diga que está arrepentido. No pretendo que olvides lo que ocurrió ni que confíes en mí solamente porque hoy puedo explicarte cosas que antes no supe reconocer.`,
+`Pero también quiero hablarte de algo que quizá no te he expresado de esta manera: tú también me lastimaste en algunos momentos. Hubo cosas que dijiste o hiciste que me dolieron, situaciones que me costó comprender y momentos en los que tampoco supe cómo sentirme. Sin embargo, nunca quise convertir aquello en una lista de razones para reprocharte cosas. No porque no me dolieran, sino porque nunca permití que esos momentos definieran por completo la manera en que te veía.`,
+`Siempre he sabido que eres humana, que tienes tus propias heridas, tus temores, tus maneras de reaccionar y tus equivocaciones, como las tengo yo. Y aunque algunas cosas me dolieron, nunca dejaron de hacerme ver a la mujer que amaba, a aquella Mónica con la que había compartido tantos sueños y a quien seguía queriendo incluso cuando no estábamos atravesando nuestros mejores momentos.`,
+`No te cuento esto para comparar quién lastimó más a quién, ni para decir que lo que vivimos fue responsabilidad de uno solo. Te lo cuento porque creo que, cuando uno ama verdaderamente a alguien, también aprende a reconocer que esa persona no es únicamente sus errores. Y yo nunca quise reducirte a los momentos en los que me hiciste daño, así como tampoco pretendo que tú reduzcas toda mi historia contigo a mis equivocaciones.`,
+`Hay algo de nuestro pasado que últimamente me ha hecho reflexionar mucho. ¿Recuerdas cuando todavía éramos amigos y pasamos aquella temporada sin hablarnos? Nos habíamos lastimado, dejamos de tener contacto durante meses y recuerdo que me dijiste que no volverías a hablar conmigo si no cambiaba. En aquel momento tuve que dejar a un lado mi orgullo, acercarme nuevamente a ti y procurar demostrarte que podía hacer las cosas de una manera diferente. Poco a poco volvimos a hablar, recuperamos nuestra amistad y, sin imaginarlo, aquella reconciliación terminó abriendo el camino para que algún día nos convirtiéramos en pareja.`,
+`A veces encuentro cierta semejanza entre aquella etapa y lo que estamos viviendo ahora. Pero también sé que no son situaciones iguales. En aquel entonces te había lastimado siendo tu amigo; esta vez fui el hombre que te decía que te amaba, que quería casarse contigo y que soñaba con construir una familia a tu lado. Y entiendo que eso hace que recuperar tu confianza sea mucho más difícil. No puedo pretender que unas cuantas conversaciones borren todo lo que pasó ni que volver a acercarnos signifique que las heridas ya están sanadas.`,
+`Lo que sí he querido hacer es mirar de frente a la persona que fui, reconocer aquello que no supe cuidar y trabajar en las cosas que necesito cambiar. He dejado atrás hábitos que antes formaban parte de mi vida, como fumar y beber, pero sobre todo he tenido que revisar mi manera de pensar, de asumir responsabilidades y de entender lo que significa construir una vida con alguien. No quiero presentarte una versión perfecta de mí, porque todavía tengo mucho que aprender. Quiero que, si algún día vuelves a conocerme de cerca, puedas encontrar a alguien que no solamente habla de cambiar, sino que procura demostrarlo todos los días.`,
+`Y si algo he aprendido de nuestra historia es que no basta con querer recuperar algo bonito. También hay que comprender por qué se perdió, hacerse responsable de lo que uno hizo y tener la paciencia necesaria para construir algo diferente.`,
+`No espero que olvides lo que te dolió, ni que tengas que apresurarte a perdonarme. Tampoco quiero que sientas que debes darme algo a cambio de estas palabras. Simplemente quiero que sepas que he tomado muy en serio todo lo que nuestra historia me ha enseñado.`,
+`Porque si alguna vez te dije que eras la razón por la que quería ser mejor, hoy quiero que entiendas algo: no quiero cambiar solamente para volver a tenerte en mi vida. Quiero ser un hombre que sepa cuidar mejor a la mujer que ama, que sea capaz de sostener con acciones aquello que alguna vez prometió con palabras y que no vuelva a cometer los mismos errores creyendo que el amor, por sí solo, será suficiente.`,
+`Y si algún día me permites acercarme un poquito más, me gustaría que pudieras conocer esa parte de mí que durante tanto tiempo debí aprender a construir.`
+]
+},
+{
+ title:"Las cosas que todavía le cuento a la luna",
+ paragraphs:[
+`Hay ausencias que se hacen presentes de maneras muy particulares. A veces aparecen en una fotografía, en una canción, en una calle que uno reconoce o en algún lugar que guarda una historia que solamente dos personas podrían comprender.`,
+`Durante este tiempo separados me ha pasado muchas veces. He vuelto a mirar fotografías tuyas, a recordar conversaciones y a visitar lugares en los que alguna vez compartimos momentos juntos. Algunos de esos sitios los he recorrido nuevamente, pero esta vez sin tenerte a mi lado. Y es curioso cómo un lugar puede seguir siendo exactamente el mismo y, aun así, sentirse tan diferente cuando falta alguien con quien solías compartirlo.`,
+`En ocasiones me descubro recordando qué hicimos allí, de qué hablamos, cómo te reíste o alguna tontería que seguramente en aquel momento no parecía importante. Y entonces entiendo que hay recuerdos que no necesitan que uno los busque demasiado; basta con pasar por el lugar indicado para que regresen todos de golpe.`,
+`También he seguido hablándole a Dios de ti. Durante este tiempo le he pedido que te cuide, que te proteja de cualquier persona que pudiera hacerte daño, que te permita prosperar, madurar y construir una vida en la que puedas valerte por ti misma, alcanzar tus sueños y sentirte orgullosa de la mujer en la que te estás convirtiendo.`,
+`Y sí, también le he pedido que, si existe esa posibilidad, nos permita sanar aquello que quedó lastimado y nos conceda la oportunidad de acercarnos nuevamente, conocernos desde quienes somos hoy y descubrir si todavía podemos construir algo bonito juntos. No solamente le he pedido que me permita volver a tenerte cerca; también le he pedido que me enseñe a ser alguien capaz de cuidar mejor aquello que tanto he anhelado.`,
+`Hay una anécdota que últimamente recuerdo con una mezcla de risa y ternura. Aquella vez que me llamaste para darme la noticia de que estábamos embarazados.`,
+`¡Mónica, no tienes idea de lo que provocaste en mí! Jajajaja. Por unos instantes sentí que el mundo entero había cambiado. Me invadieron los nervios, el temor, hasta las náuseas, pero debajo de todo aquello había una felicidad inmensa. Y entonces me dijiste que no era cierto y comenzaste a reírte.`,
+`Recuerdo que me molesté un poquito porque sentía que con algo así no se jugaba. Además, me explicaste que tenías una situación de salud que podía hacer más complicado ese sueño, y aunque no quiero entrar en detalles sobre algo tan personal, recuerdo que aquello también me hizo pensar mucho.`,
+`Pero hay algo que quizá nunca te conté: por dentro yo ya estaba imaginando nuestra vida con una pequeña niña a nuestro lado. ¡Y lo más curioso es que hasta le había puesto nombre! Sofía. Jajajaja. Yo, que durante tanto tiempo decía que no quería ser papá y que mucho menos imaginaba que mi primer hijo fuera una niña, de pronto estaba pensando en cómo sería tener una hija con tus ojitos.`,
+`Imaginaba cómo sería nuestra vida con ella, cómo se lo contaríamos a nuestras familias y hasta llegué a pensar en que tendría que robarme contigo para que comenzáramos nuestra propia aventura. Jajajaja. ¡Mira nada más lo que habías conseguido hacerme imaginar con una sola llamada!`,
+`Y creo que lo que más me conmueve de ese recuerdo es darme cuenta de que, cuando imaginé semejante futuro, no tuve que preguntarme con quién quería vivirlo. Mi mente te puso a ti a mi lado de manera natural. Si algún día iba a escuchar una noticia así, si algún día iba a convertirme en papá, la mujer con quien más deseaba compartir esa experiencia eras tú.`,
+`Quizá por eso hay canciones que, cuando las escucho, parecen ponerle palabras a pensamientos que uno no siempre sabe expresar. Esta canción me recuerda a esos momentos en los que quisiera contarte algo, compartir una ocurrencia o simplemente saber cómo estuvo tu día. A veces pienso que hay conversaciones que se quedan esperando el momento de volver a suceder.`,
+`Y mientras tanto, sigo guardando esos recuerdos, visitando de vez en cuando los lugares que alguna vez fueron nuestros y agradeciendo a Dios por haberme permitido vivir tantas cosas contigo.`,
+`Hay algo que también quiero que sepas: durante todo este tiempo he seguido pidiendo por ti, y cuando finalmente volvimos a coincidir en aquel campamento JAS, sentí una gratitud muy especial. Una vez más, después de haberlo pedido en mis oraciones, pude volver a verte. Y esta vez, además, pude hacerlo con la esperanza de que poco a poco pudiéramos recuperar algunas de nuestras conversaciones.`,
+`No sé si alguna vez te has detenido a pensar cuánto significan para mí esos pequeños acercamientos, pero quiero que sepas que los valoro muchísimo. No los doy por sentado ni espero que representen más de lo que realmente son. Simplemente me alegra que, después de tanto tiempo, podamos volver a compartir algunas palabras.`,
+`Y si hay algo que todavía quisiera hacer, es seguir conociéndote, escucharte, reír contigo y descubrir quiénes somos ahora. Porque, aunque el tiempo haya pasado y muchas cosas hayan cambiado, todavía hay una parte de mí que disfruta profundamente saber de ti.`,
+`Quizá por eso, algunas noches, cuando miro al cielo, recuerdo tantas de aquellas conversaciones que tuvimos y tantas otras que todavía me gustaría compartir contigo. Y aunque ya no pueda contártelas de la misma manera que antes, hay cosas que siguen encontrando su camino en mis pensamientos y en mis oraciones.`,
+`Porque hay personas a las que uno no solamente recuerda: también sigue deseándoles lo mejor, incluso en los días en que no sabe cómo acercarse a ellas.`
+]
+},
+{
+ title:"Si todavía nos queda un baile",
+ paragraphs:[
+`Hay encuentros que, aunque sucedan después de mucho tiempo, consiguen despertar sentimientos que uno creía conocer solamente de una etapa anterior de su vida. Y a veces basta una mirada para recordar que ciertas personas siguen teniendo una manera muy particular de llamar nuestra atención.`,
+`Durante todo el tiempo que estuvimos separados seguí orando por ti. Esta vez ya no había confusiones con tu nombre, jajajaja; sabía perfectamente que estaba hablando con Dios de Mónica Patricia. Le pedía que te cuidara, que te permitiera alcanzar tus sueños y que, si estaba dentro de sus planes, me concediera volver a coincidir contigo. Incluso recuerdo haberle pedido que durante el año que estaba por comenzar pudiera verte nuevamente.`,
+`Y sucedió.`,
+`Volvimos a encontrarnos en un campamento JAS. Había muchísimas personas, pero la primera que mis ojos distinguieron fuiste tú. Y lo curioso es que sentí algo muy parecido a aquella primera vez de 2018: entre tanta gente, volviste a ser la persona que mi mirada buscó sin siquiera pensarlo.`,
+`También me recordó al día que regresaste de tu misión. De cierta manera, quería que me vieras, que notaras que estaba allí. No sabía exactamente cómo acercarme ni qué podía pasar, pero tenía esa ilusión tan sencilla de conseguir que nuestras miradas volvieran a encontrarse.`,
+`Para mí fue muy especial. No porque creyera que aquel encuentro significaba que todo lo que había pasado estaba resuelto, sino porque sentí una gratitud enorme al comprender que, una vez más, había podido coincidir contigo después de haberlo pedido tantas veces en mis oraciones. Lo viví como otra de esas respuestas de Dios que guardo con muchísimo cariño.`,
+`Y desde entonces también he valorado algo que quizá parece pequeño, pero que para mí significa bastante: que poco a poco hayamos vuelto a conversar. Cada mensaje, cada broma y cada intercambio de palabras me alegra. No doy por sentado esos acercamientos ni pretendo interpretar más de lo que realmente significan. Simplemente disfruto saber de ti nuevamente y agradezco que podamos compartir algunos momentos de nuestras vidas.`,
+`Sé que todavía hay cosas que te duelen y que no has logrado perdonarme por completo. Entiendo que recuperar la confianza no es cuestión de unas cuantas conversaciones. A veces recuerdo aquella etapa en la que éramos amigos y dejamos de hablarnos durante meses. Me dijiste que no volverías a hablar conmigo si no cambiaba, y tuve que dejar el orgullo a un lado, acercarme y procurar demostrarte que podía ser diferente. Aquella vez conseguimos recuperar nuestra amistad y, con el tiempo, terminamos convirtiéndonos en algo mucho más bonito.`,
+`Sé que ahora es diferente. Esta vez no te lastimé siendo solamente tu amigo, sino siendo el hombre que te decía que quería compartir su vida contigo. Por eso no pretendo comparar ambas situaciones ni esperar que las cosas sucedan de la misma manera. Solamente recuerdo que aquella historia me enseñó que las personas podemos crecer, que los cambios necesitan demostrarse y que, a veces, volver a conocernos requiere paciencia.`,
+`Pero tampoco quiero que esta carta se convierta en una conversación demasiado seria, porque si algo recuerdo de nosotros es que hasta los asuntos más sencillos podían terminar en una carcajada. Y hablando de asuntos pendientes, creo que todavía tenemos varios contratos verbales sin cumplir. Jajajajaja.`,
+`¿Recuerdas aquel reel del muchacho que le regaló una pickup a su ex por haber sido una buena mujer? Tú me dijiste que esperabas la tuya y yo, muy confiado, te respondí que te la daría cuando volviéramos. Después apareció aquella historia del hombre que mandó una pickup en una grúa, con una moña roja enorme y tu nombre escrito en blanco con Shinola, acompañado de su respectivo «perdón, mi amor». ¡Y nosotros volvimos a sacar el tema! Jajajaja.`,
+`Lo mejor es que la pickup terminó evolucionando hasta convertirse en un Porsche. Porque, aparentemente, nuestro presupuesto imaginario también ha ido creciendo con los años. Y no olvidemos que todavía tengo pendiente aquel Camaro del que hablábamos cuando apenas teníamos diecisiete o dieciocho años y soñábamos con todo lo que algún día podríamos vivir juntos.`,
+`No sé si algún día tendré que presentarme con una grúa, una moña roja y un cartel con tu nombre, pero por ahora me conformo con que no olvides que todavía tenemos varios chistes pendientes. Jajajaja. Y que conste: el cariño no se mide en vehículos, aunque contigo parece que nuestra imaginación siempre ha tenido un concesionario abierto.`,
+`Pero, dejando las bromas a un lado, hay algo que sí me gustaría mucho: volver a compartir un momento contigo. Poder sentarnos a conversar sin prisas, escucharte, contarnos qué ha pasado en nuestras vidas, reírnos de alguna tontería y descubrir cómo somos ahora. No quisiera que todo se tratara de recordar quiénes fuimos; también me gustaría tener la oportunidad de conocer a la mujer en la que te has convertido y permitirte conocer al hombre que estoy procurando ser.`,
+`Quizá por eso me gusta tanto el significado de esta canción. Me recuerda que, a veces, lo único que uno necesita es una oportunidad para acercarse, extender la mano e invitar a compartir un momento. No para exigir que alguien acepte, sino porque todavía existe la ilusión de bailar una canción juntos.`,
+`Y cuando coincidamos nuevamente frente a frente, me encantaría que pudiéramos disfrutarlo. Sin tener que resolver toda nuestra historia en una sola conversación, sin expectativas imposibles y sin olvidar esa complicidad que tantas veces nos hizo reír.`,
+`Porque, después de tantos años, tantas vueltas y tantas páginas escritas, todavía me gustaría descubrir qué podríamos llegar a construir si nos permitimos conocernos nuevamente.`,
+`Y, por supuesto, espero que todavía recuerdes cómo bailar conmigo. Jajajaja. Porque recuerda que aún tenemos una canción y un baile pendiente.`
+]
+},
+{
+ title:"El hombre que estoy aprendiendo a ser",
+ paragraphs:[
+`Llegar hasta aquí ha significado recorrer muchos recuerdos. Volver a aquel primer encuentro, recordar nuestros abrazos, nuestras bromas, los sueños que construimos y también detenerme frente a aquellas cosas que no supe hacer bien. Cada carta ha sido una pequeña parte de nuestra historia, pero esta última quiero dedicarla a algo diferente: a lo que he aprendido de ella y al hombre que hoy estoy intentando ser.`,
+`Durante mucho tiempo creí que amar profundamente a alguien era suficiente. Pensaba que, si mis sentimientos eran sinceros, de alguna manera encontraría la forma de hacer que todo funcionara. Hoy entiendo que estaba equivocado. El amor también necesita responsabilidad, decisiones, madurez, paciencia y, sobre todo, acciones que le permitan a la otra persona sentirse amada, respetada y segura.`,
+`He tenido que aprender a dejar atrás muchas cosas. Dejé hábitos que sabía que no me hacían bien, como fumar y beber, pero también he tenido que enfrentar aspectos de mi personalidad que no podía resolver simplemente prometiendo que serían diferentes. He aprendido a mirar mis responsabilidades de otra manera, a comprender que puedo amar profundamente a mi familia sin renunciar a construir mi propia vida y que crecer también significa tomar decisiones que antes me daban miedo.`,
+`No te cuento esto para presentarme como alguien que ya tiene todo resuelto. Todavía tengo mucho que aprender, cosas que corregir y una mejor versión de mí que seguir construyendo. Pero hay una diferencia entre el hombre que antes decía que quería cambiar y el que hoy comprende que tiene que demostrarlo. Ya no quiero que mis palabras sean más grandes que mis acciones.`,
+`Y si algo tengo claro es que no quiero volver a cometer los mismos errores con la persona que amo. Quiero aprender a escuchar antes de defenderme, a conversar antes de discutir, a ser transparente incluso cuando una conversación resulte incómoda y a comprender que cuidar una relación también significa cuidar la tranquilidad de quien camina a tu lado.`,
+`Quiero ser un hombre presente. De esos que no solamente aparecen cuando tienen ganas de ver a su pareja, sino que hacen espacio para compartir la vida cotidiana. Quiero disfrutar de una salida, acompañarte en tus proyectos, celebrar tus logros, escucharte cuando tengas un día difícil y también encontrar motivos para reírnos cuando la vida se ponga demasiado seria. Quiero que el cariño no se quede encerrado en palabras bonitas, sino que se note en la manera de tratarte todos los días.`,
+`Y sí, todavía sueño con muchas de aquellas cosas que alguna vez imaginamos. Sigo pensando en una boda, en un hogar que podamos construir a nuestra manera, en una familia, en las conversaciones interminables y hasta en aquella pequeña Sofía que alguna vez apareció en mi imaginación después de tu famosa llamada. Jajajaja. No he dejado de encontrar bonito ese futuro que alguna vez dibujamos juntos.`,
+`Pero ahora entiendo que esos sueños no se construyen solamente imaginándolos. Se construyen con decisiones, con trabajo, con acuerdos, con respeto y con dos personas que quieran caminar en la misma dirección. No quiero volver a hablarte de una vida juntos sin comprender todo lo que implica estar preparado para construirla.`,
+`También quiero que sepas que no he dejado de admirarte ni de desearte cosas bonitas. Quiero verte prosperar, cumplir tus metas, crecer profesionalmente, disfrutar de tus logros y convertirte cada día en esa mujer que sueñas ser. Me gustaría acompañarte, celebrar tus triunfos y ser alguien con quien puedas compartir tanto las buenas noticias como los días difíciles. Nunca he querido que renuncies a tu independencia ni a tus sueños para construir una vida conmigo; quisiera que pudiéramos sumar nuestros caminos sin que ninguno tenga que dejar de ser quien es.`,
+`Y si algo me gustaría recuperar contigo, no es simplemente el título de novios ni la costumbre de tenernos cerca. Me gustaría volver a construir una relación en la que ambos podamos sentirnos elegidos, escuchados y tranquilos. Una relación donde podamos reírnos de nuestras tonterías, hablar de nuestros problemas sin convertirlos en batallas y seguir descubriendo cosas nuevas el uno del otro, incluso después de tantos años de conocernos.`,
+`No pretendo que confíes en mí de un día para otro. Sé que hay palabras que perdieron valor por las veces que no supe respaldarlas con hechos. Por eso no quiero pedirte que creas ciegamente en lo que te estoy diciendo. Prefiero que, con el tiempo y si me permites acercarme, puedas conocer por ti misma las cosas que estoy procurando hacer diferente.`,
+`Hay una frase que siempre me ha gustado y que hoy tiene un significado mucho más profundo para mí: «Nunca es tarde cuando en realidad se cambia». No creo que cambiar consista en borrar el pasado o fingir que nunca cometimos errores. Creo que significa reconocerlos, aprender de ellos y tener la valentía de no seguir siendo la misma persona que los cometió.`,
+`Mónica, después de todo lo que hemos vivido, quiero que sepas que sigo enamorado de ti. No solamente de la muchacha que conocí en aquel campamento, de la misionera que abracé en el aeropuerto o de la novia con quien imaginé tantos planes. También me interesa conocer a la mujer que eres hoy, con sus nuevas experiencias, sus sueños, sus pensamientos y todo lo que el tiempo ha transformado en ti.`,
+`Me gustaría que pudiéramos darnos la oportunidad de comenzar una nueva etapa, no intentando regresar exactamente a lo que fuimos, sino descubriendo lo que podríamos llegar a ser con todo lo que hemos aprendido. Me gustaría volver a conquistarte, volver a enamorarte y, esta vez, saber cuidar mucho mejor el amor que tanto tiempo soñé compartir contigo.`,
+`No sé si alguna vez te he explicado cuánto significaría para mí poder mirarte nuevamente y sentir que estamos construyendo algo bonito, pero sí sé que todavía tengo muchas ganas de vivir momentos contigo, de seguir escribiendo recuerdos y de demostrarte que el hombre que hoy tienes frente a ti está dispuesto a hacer las cosas de una manera diferente.`,
+`Gracias por haber sido parte de mi historia, por todo lo que me enseñaste, por las veces que me hiciste reír y por haber despertado en mí sueños que antes ni siquiera sabía que tenía. Gracias también porque, incluso a través de las dificultades, nuestra historia me ha obligado a crecer y a reconocer que todavía puedo convertirme en alguien mejor.`,
+`Y si tuviera que resumir todo lo que deseo expresar en estas doce cartas, sería algo muy sencillo: sigo eligiéndote en mis sentimientos, pero hoy quiero aprender a demostrarlo con mis decisiones.`,
+`Te amo, mi churrito crudo. Y aunque todavía nos debamos un Camaro, una pickup, un Porsche, unas cuantas carcajadas y aquel baile pendiente, hay algo que no quiero dejar de decirte: todavía me ilusiona la idea de construir una eternidad contigo.`,
+`Con todo mi cariño,`,
+`Jorge.`
+]
+}
 ];
 
-const symbols=["✿","♡","❀","✧","❦","☆","☾","❁","✿","♡","❀","∞"];
-
-// Nombres exactos de los archivos subidos a GitHub.
+// Las doce canciones y sus archivos originales.
 const songs=[
  {title:"Ojitos Lindos",file:"14 Ojitos Lindos.mp3"},
  {title:"Te amo y más",file:"Te amo y mas.mp3"},
@@ -366,6 +596,8 @@ const songs=[
  {title:"CAMBIARÉ",file:"CAMBIARÉ.mp3"}
 ];
 
+const symbols=["✿","♡","❀","✧","❦","☆","☾","❁","✿","♡","❀","∞"];
+
 const grid=document.getElementById("grid");
 const modal=document.getElementById("modal");
 const audio=document.getElementById("audio");
@@ -376,15 +608,19 @@ const duration=document.getElementById("duration");
 const audioTitle=document.getElementById("audioTitle");
 const audioStatus=document.getElementById("audioStatus");
 
-moments.forEach((m,i)=>{
+// Crear las doce tarjetas.
+moments.forEach((moment,i)=>{
  const card=document.createElement("div");
  card.className="card";
  card.style.animationDelay=(i*.06)+"s";
+
  card.innerHTML=`
- <span class="num">Nº ${String(i+1).padStart(2,"0")}</span>
- <span class="flower">${symbols[i]}</span>
- <h2>${m[0]}</h2>
- <span class="hint">ABRIR MOMENTO</span>`;
+  <span class="num">Nº ${String(i+1).padStart(2,"0")}</span>
+  <span class="flower">${symbols[i]}</span>
+  <h2>${moment.title}</h2>
+  <span class="hint">ABRIR MOMENTO</span>
+ `;
+
  card.onclick=()=>openCard(i);
  grid.appendChild(card);
 });
@@ -401,6 +637,7 @@ function stopAudio(){
  audio.currentTime=0;
  audio.removeAttribute("src");
  audio.load();
+
  playButton.textContent="▶";
  progress.value=0;
  currentTime.textContent="0:00";
@@ -410,22 +647,41 @@ function stopAudio(){
 function openCard(i){
  stopAudio();
 
+ const moment=moments[i];
+
  document.getElementById("letterNum").textContent=
- "CARTA Nº "+String(i+1).padStart(2,"0");
+  "CARTA Nº "+String(i+1).padStart(2,"0");
 
- document.getElementById("letterTitle").textContent=moments[i][0];
- document.getElementById("letterMessage").textContent=moments[i][1];
+ document.getElementById("letterTitle").textContent=moment.title;
 
+ // Mostrar el texto en párrafos independientes.
+ const message=document.getElementById("letterMessage");
+ message.replaceChildren();
+
+ moment.paragraphs.forEach((paragraph,index)=>{
+  const p=document.createElement("p");
+  p.textContent=paragraph;
+
+  if(i===11 && index>=moment.paragraphs.length-2){
+   p.style.marginTop="25px";
+  }
+
+  message.appendChild(p);
+ });
+
+ // Preparar la canción correspondiente.
  audioTitle.textContent=songs[i].title;
  audioStatus.textContent="Preparando tu canción...";
+
  modal.classList.add("show");
  document.body.style.overflow="hidden";
 
- // Codifica espacios, acentos y símbolos del nombre del archivo.
+ // Los archivos están en la raíz del repositorio.
  audio.src=encodeURIComponent(songs[i].file);
  audio.load();
 
- // El intento de reproducción ocurre tras tocar la carta.
+ // El navegador puede permitir o bloquear el autoplay.
+ // Si lo bloquea, el usuario puede iniciar la canción manualmente.
  const playback=audio.play();
 
  if(playback!==undefined){
@@ -464,6 +720,7 @@ function togglePlayback(){
 
 audio.addEventListener("play",()=>{
  playButton.textContent="Ⅱ";
+ audioStatus.textContent="Reproduciendo...";
 });
 
 audio.addEventListener("pause",()=>{
