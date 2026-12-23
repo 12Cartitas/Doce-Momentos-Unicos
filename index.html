@@ -8,6 +8,7 @@
 <title>Doce Momentos Únicos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
 :root{
  --paper:#f5efe8;
@@ -185,7 +186,70 @@ footer{
  color:#65534b;
  margin:20px 0 28px;
 }
+.audio-player{
+ position:relative;
+ z-index:1;
+ margin:25px auto 25px;
+ padding:18px 16px;
+ max-width:340px;
+ background:#f5eee7;
+ border:1px solid #e8d9ce;
+}
+.audio-label{
+ font-size:9px;
+ letter-spacing:2px;
+ color:#a18a80;
+ text-transform:uppercase;
+ margin-bottom:7px;
+}
+.audio-title{
+ font-family:'Cormorant Garamond',serif;
+ font-size:20px;
+ color:var(--wine);
+ margin-bottom:15px;
+}
+.audio-controls{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+}
+.play-button{
+ width:39px;
+ height:39px;
+ flex-shrink:0;
+ border:1px solid #c9a9a0;
+ border-radius:50%;
+ background:transparent;
+ color:var(--wine);
+ font-size:15px;
+ cursor:pointer;
+}
+.play-button:hover{background:#eadbd3}
+.progress-area{flex:1;min-width:0}
+.progress{
+ width:100%;
+ height:3px;
+ accent-color:#a77e76;
+ cursor:pointer;
+}
+.time-row{
+ display:flex;
+ justify-content:space-between;
+ font-size:9px;
+ color:#a18a80;
+ margin-top:5px;
+}
+.audio-status{
+ font-size:10px;
+ color:#9b8980;
+ margin-top:12px;
+ line-height:1.5;
+ min-height:15px;
+}
 .close{
+ position:relative;
+ z-index:1;
  border:1px solid #d9c4ba;
  background:transparent;
  padding:11px 27px;
@@ -215,6 +279,7 @@ footer{
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -243,9 +308,29 @@ footer{
   <h2 id="letterTitle"></h2>
   <div style="width:35px;height:1px;background:#d6b7ab;margin:auto"></div>
   <p id="letterMessage"></p>
+
+  <div class="audio-player">
+   <div class="audio-label">Una canción para este momento</div>
+   <div class="audio-title" id="audioTitle"></div>
+
+   <div class="audio-controls">
+    <button class="play-button" id="playButton" onclick="togglePlayback()" aria-label="Reproducir o pausar">▶</button>
+    <div class="progress-area">
+     <input class="progress" id="progress" type="range" min="0" max="100" value="0" step="0.1">
+     <div class="time-row">
+      <span id="currentTime">0:00</span>
+      <span id="duration">0:00</span>
+     </div>
+    </div>
+   </div>
+   <div class="audio-status" id="audioStatus">Preparando tu canción...</div>
+  </div>
+
   <button class="close" onclick="closeCard()">CERRAR CARTA</button>
  </article>
 </div>
+
+<audio id="audio" preload="none"></audio>
 
 <script>
 const moments=[
@@ -264,7 +349,32 @@ const moments=[
 ];
 
 const symbols=["✿","♡","❀","✧","❦","☆","☾","❁","✿","♡","❀","∞"];
+
+// Nombres exactos de los archivos subidos a GitHub.
+const songs=[
+ {title:"Ojitos Lindos",file:"14 Ojitos Lindos.mp3"},
+ {title:"Te amo y más",file:"Te amo y mas.mp3"},
+ {title:"De Cero",file:"De Cero.mp3"},
+ {title:"Con Los Dos En La Cabeza",file:"Pedro Guerra & Cruz Cafuné - Con Los Dos En La Cabeza.mp3"},
+ {title:"Aprender A Quererte",file:"Aprender A Quererte.mp3"},
+ {title:"Nada Valgo Sin Tu Amor",file:"Nada Valgo Sin Tu Amor.mp3"},
+ {title:"Cien años",file:"Cien años.mp3"},
+ {title:"Cariño",file:"José José - Cariño (Cover Audio).mp3"},
+ {title:"The Reason",file:"The Reason.mp3"},
+ {title:"Talking to the Moon",file:"Talking to the Moon.mp3"},
+ {title:"Dance With Me",file:"Dance With Me.mp3"},
+ {title:"CAMBIARÉ",file:"CAMBIARÉ.mp3"}
+];
+
 const grid=document.getElementById("grid");
+const modal=document.getElementById("modal");
+const audio=document.getElementById("audio");
+const playButton=document.getElementById("playButton");
+const progress=document.getElementById("progress");
+const currentTime=document.getElementById("currentTime");
+const duration=document.getElementById("duration");
+const audioTitle=document.getElementById("audioTitle");
+const audioStatus=document.getElementById("audioStatus");
 
 moments.forEach((m,i)=>{
  const card=document.createElement("div");
@@ -279,21 +389,118 @@ moments.forEach((m,i)=>{
  grid.appendChild(card);
 });
 
+function formatTime(seconds){
+ if(!Number.isFinite(seconds))return "0:00";
+ const mins=Math.floor(seconds/60);
+ const secs=Math.floor(seconds%60);
+ return mins+":"+String(secs).padStart(2,"0");
+}
+
+function stopAudio(){
+ audio.pause();
+ audio.currentTime=0;
+ audio.removeAttribute("src");
+ audio.load();
+ playButton.textContent="▶";
+ progress.value=0;
+ currentTime.textContent="0:00";
+ duration.textContent="0:00";
+}
+
 function openCard(i){
+ stopAudio();
+
  document.getElementById("letterNum").textContent=
  "CARTA Nº "+String(i+1).padStart(2,"0");
+
  document.getElementById("letterTitle").textContent=moments[i][0];
  document.getElementById("letterMessage").textContent=moments[i][1];
- document.getElementById("modal").classList.add("show");
+
+ audioTitle.textContent=songs[i].title;
+ audioStatus.textContent="Preparando tu canción...";
+ modal.classList.add("show");
  document.body.style.overflow="hidden";
+
+ // Codifica espacios, acentos y símbolos del nombre del archivo.
+ audio.src=encodeURIComponent(songs[i].file);
+ audio.load();
+
+ // El intento de reproducción ocurre tras tocar la carta.
+ const playback=audio.play();
+
+ if(playback!==undefined){
+  playback.then(()=>{
+   playButton.textContent="Ⅱ";
+   audioStatus.textContent="Reproduciendo...";
+  }).catch(()=>{
+   playButton.textContent="▶";
+   audioStatus.textContent="Toca el botón para escuchar la canción.";
+  });
+ }
 }
+
 function closeCard(){
- document.getElementById("modal").classList.remove("show");
+ modal.classList.remove("show");
  document.body.style.overflow="";
+ stopAudio();
 }
+
+function togglePlayback(){
+ if(!audio.src)return;
+
+ if(audio.paused){
+  audio.play().then(()=>{
+   playButton.textContent="Ⅱ";
+   audioStatus.textContent="Reproduciendo...";
+  }).catch(()=>{
+   audioStatus.textContent="No se pudo iniciar. Inténtalo otra vez.";
+  });
+ }else{
+  audio.pause();
+  playButton.textContent="▶";
+  audioStatus.textContent="Canción en pausa.";
+ }
+}
+
+audio.addEventListener("play",()=>{
+ playButton.textContent="Ⅱ";
+});
+
+audio.addEventListener("pause",()=>{
+ playButton.textContent="▶";
+});
+
+audio.addEventListener("loadedmetadata",()=>{
+ duration.textContent=formatTime(audio.duration);
+});
+
+audio.addEventListener("timeupdate",()=>{
+ if(Number.isFinite(audio.duration)&&audio.duration>0){
+  progress.value=(audio.currentTime/audio.duration)*100;
+ }
+ currentTime.textContent=formatTime(audio.currentTime);
+});
+
+audio.addEventListener("ended",()=>{
+ playButton.textContent="▶";
+ audioStatus.textContent="La canción ha terminado.";
+ progress.value=100;
+});
+
+audio.addEventListener("error",()=>{
+ audioStatus.textContent="No se pudo cargar esta canción. Comprueba el archivo.";
+});
+
+progress.addEventListener("input",()=>{
+ if(Number.isFinite(audio.duration)&&audio.duration>0){
+  audio.currentTime=(Number(progress.value)/100)*audio.duration;
+ }
+});
+
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape")closeCard();
 });
 </script>
+
 </body>
 </html>
