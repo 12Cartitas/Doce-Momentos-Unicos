@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -129,6 +128,22 @@ h1 em{font-weight:400}
  color:#aa9a90;
  letter-spacing:1px;
  margin-top:13px;
+}
+.card.locked{
+ cursor:pointer;
+ opacity:.68;
+ background:#f1eae3;
+}
+.card.locked:hover{
+ transform:translateY(-2px);
+ box-shadow:none;
+}
+.lock-symbol{
+ position:absolute;
+ top:12px;
+ right:14px;
+ color:#b99a91;
+ font-size:17px;
 }
 footer{
  text-align:center;
@@ -286,6 +301,164 @@ footer{
  cursor:pointer;
 }
 .close:hover{background:#f0e5dd}
+
+/* PANTALLA DE BIENVENIDA */
+.welcome-screen{
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:#f5efe8;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:30px;
+ transition:opacity 1.2s,visibility 1.2s;
+}
+.welcome-screen.hide{
+ opacity:0;
+ visibility:hidden;
+}
+.welcome-screen .welcome-eyebrow{
+ color:var(--rose);
+ font-size:10px;
+ letter-spacing:4px;
+ text-transform:uppercase;
+}
+.welcome-screen h2{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(43px,10vw,66px);
+ font-weight:400;
+ line-height:1;
+ color:var(--wine);
+ margin:25px 0 12px;
+}
+.welcome-screen .welcome-name{
+ font-family:'Cormorant Garamond',serif;
+ font-size:25px;
+ color:#92776e;
+}
+.welcome-screen .welcome-ornament{
+ color:var(--rose);
+ font-size:27px;
+ margin:25px 0;
+}
+.welcome-screen .welcome-note{
+ font-family:'Cormorant Garamond',serif;
+ font-size:19px;
+ color:#88766d;
+}
+
+/* AVISO DE CARTA BLOQUEADA */
+.locked-toast{
+ position:fixed;
+ z-index:40;
+ left:50%;
+ bottom:28px;
+ transform:translate(-50%,20px);
+ width:min(360px,calc(100% - 36px));
+ padding:16px 20px;
+ background:#76534f;
+ color:#fffaf5;
+ text-align:center;
+ font-family:'Cormorant Garamond',serif;
+ font-size:18px;
+ line-height:1.35;
+ box-shadow:0 8px 25px #30231f25;
+ opacity:0;
+ visibility:hidden;
+ transition:opacity .3s,transform .3s,visibility .3s;
+}
+.locked-toast.show{
+ opacity:1;
+ visibility:visible;
+ transform:translate(-50%,0);
+}
+
+/* VENTANA DE CONTRASEÑA */
+.password-modal{
+ position:fixed;
+ inset:0;
+ z-index:25;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:#30231fba;
+ backdrop-filter:blur(5px);
+}
+.password-modal.show{
+ display:flex;
+ animation:fade .3s;
+}
+.password-box{
+ width:min(390px,100%);
+ padding:38px 27px 30px;
+ background:#fbf7f0;
+ border:1px solid #e8d9ce;
+ text-align:center;
+ box-shadow:0 20px 60px #0003;
+}
+.password-box .password-ornament{
+ color:var(--rose);
+ font-size:27px;
+}
+.password-box h2{
+ font-family:'Cormorant Garamond',serif;
+ font-size:34px;
+ font-weight:400;
+ color:var(--wine);
+ margin:13px 0 10px;
+}
+.password-box p{
+ font-family:'Cormorant Garamond',serif;
+ font-size:18px;
+ line-height:1.45;
+ color:#88766d;
+ margin:0 0 22px;
+}
+.password-box input{
+ width:100%;
+ padding:13px;
+ border:1px solid #d9c4ba;
+ background:#fffdf9;
+ color:var(--ink);
+ font-family:'DM Sans',sans-serif;
+ font-size:15px;
+ text-align:center;
+ outline:none;
+}
+.password-box input:focus{
+ border-color:var(--rose);
+}
+.password-error{
+ min-height:18px;
+ margin:10px 0 12px;
+ color:#a15e58;
+ font-size:11px;
+}
+.password-actions{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+}
+.password-actions button{
+ border:1px solid #d9c4ba;
+ background:transparent;
+ padding:11px 18px;
+ color:var(--wine);
+ font-family:'DM Sans',sans-serif;
+ font-size:9px;
+ letter-spacing:1.5px;
+ cursor:pointer;
+}
+.password-actions button.primary{
+ background:var(--wine);
+ color:#fffaf5;
+ border-color:var(--wine);
+}
+
 @keyframes appear{
  from{opacity:0;transform:translateY(15px)}
  to{opacity:1;transform:translateY(0)}
@@ -317,6 +490,45 @@ footer{
 </head>
 
 <body>
+
+<!-- BIENVENIDA -->
+<div class="welcome-screen" id="welcomeScreen">
+ <div class="welcome-eyebrow">Una pequeña sorpresa</div>
+ <h2>Doce Momentos<br><em>Únicos</em></h2>
+ <div class="welcome-ornament">❧</div>
+ <div class="welcome-name">Mónica Pérez</div>
+ <p class="welcome-note">Con cariño para mi cariño.</p>
+</div>
+
+<!-- AVISO DE CARTAS BLOQUEADAS -->
+<div class="locked-toast" id="lockedToast">
+ Tranquila, flaca... Ya llegará la hora en que se desbloquee. ♡
+</div>
+
+<!-- CONTRASEÑA DE LA ÚLTIMA CARTA -->
+<div class="password-modal" id="passwordModal"
+ onclick="if(event.target===this)closePasswordModal()">
+ <div class="password-box">
+  <div class="password-ornament">♡</div>
+  <h2>Un último momento</h2>
+  <p>Hay recuerdos que tienen una llave especial. Si conoces la contraseña, puedes abrir esta última carta.</p>
+
+  <form onsubmit="checkPassword(event)">
+   <input
+    type="password"
+    id="passwordInput"
+    placeholder="Escribe la contraseña"
+    autocomplete="off"
+    required
+   >
+   <div class="password-error" id="passwordError"></div>
+   <div class="password-actions">
+    <button type="button" onclick="closePasswordModal()">CERRAR</button>
+    <button type="submit" class="primary">ABRIR CARTA</button>
+   </div>
+  </form>
+ </div>
+</div>
 
 <header>
  <div class="eyebrow">Una colección de recuerdos</div>
@@ -442,7 +654,8 @@ const moments=[
 `Porque para mí amarte también significaba eso: no solamente enamorarme de la mujer que tenía frente a mí, sino querer con la misma ternura a la niña que alguna vez fuiste. Esa pequeña que también merecía recibir flores, regalos, sorpresas, abrazos y todas esas cosas bonitas que hacen sentir especial a alguien. Y aunque no podía regresar el tiempo para darle todo aquello que quizá le hizo falta, sí podía procurar que, de ahí en adelante, nunca le faltaran motivos para sentirse querida. Porque cuando te decía que quería consentirte, también hablaba de esa pequeña Mónica que vivía dentro de ti y a la que yo quería llenar de amor.`
 ]
 },
-{
+
+ {
  title:"Lo que no supe cuidar",
  paragraphs:[
 `Hay cosas que uno comprende demasiado tarde. No porque nunca hayan estado frente a sus ojos, sino porque a veces el miedo hace tanto ruido que termina impidiéndonos escuchar lo que realmente importa.`,
@@ -530,7 +743,8 @@ const moments=[
 `Porque hay personas a las que uno no solamente recuerda: también sigue deseándoles lo mejor, incluso en los días en que no sabe cómo acercarse a ellas.`
 ]
 },
-{
+
+ {
  title:"Si todavía nos queda un baile",
  paragraphs:[
 `Hay encuentros que, aunque sucedan después de mucho tiempo, consiguen despertar sentimientos que uno creía conocer solamente de una etapa anterior de su vida. Y a veces basta una mirada para recordar que ciertas personas siguen teniendo una manera muy particular de llamar nuestra atención.`,
@@ -608,9 +822,85 @@ const duration=document.getElementById("duration");
 const audioTitle=document.getElementById("audioTitle");
 const audioStatus=document.getElementById("audioStatus");
 
-// Crear las doce tarjetas.
+/* CONFIGURACIÓN DE DESBLOQUEOS */
+const START_DATE="2026-12-24";
+const TIME_ZONE="America/Guatemala";
+const PASSWORD_CARTA_12="05/07/2023";
+
+function guatemalaDate(){
+ const parts=new Intl.DateTimeFormat("en-CA",{
+  timeZone:TIME_ZONE,
+  year:"numeric",
+  month:"2-digit",
+  day:"2-digit"
+ }).formatToParts(new Date());
+
+ const values={};
+
+ parts.forEach(part=>{
+  if(part.type!=="literal"){
+   values[part.type]=part.value;
+  }
+ });
+
+ return `${values.year}-${values.month}-${values.day}`;
+}
+
+function getUnlockedCount(){
+ const today=guatemalaDate();
+ const start=Date.parse(START_DATE+"T00:00:00Z");
+ const current=Date.parse(today+"T00:00:00Z");
+ const days=Math.floor((current-start)/86400000);
+
+ return Math.max(0,Math.min(12,days+1));
+}
+
+let toastTimer;
+
+function showLockedToast(){
+ const toast=document.getElementById("lockedToast");
+
+ toast.classList.add("show");
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(()=>{
+  toast.classList.remove("show");
+ },2800);
+}
+
+function updateCards(){
+ const unlocked=getUnlockedCount();
+
+ document.querySelectorAll(".card").forEach((card,i)=>{
+  const isUnlocked=i<unlocked;
+
+  card.classList.toggle("locked",!isUnlocked);
+
+  const hint=card.querySelector(".hint");
+  const lock=card.querySelector(".lock-symbol");
+
+  if(isUnlocked){
+   hint.textContent="ABRIR MOMENTO";
+
+   if(lock)lock.remove();
+  }else{
+   hint.textContent="TODAVÍA NO";
+
+   if(!lock){
+    const symbol=document.createElement("span");
+    symbol.className="lock-symbol";
+    symbol.textContent="♡";
+    card.appendChild(symbol);
+   }
+  }
+ });
+}
+
+/* CREACIÓN DE LAS DOCE TARJETAS */
 moments.forEach((moment,i)=>{
  const card=document.createElement("div");
+
  card.className="card";
  card.style.animationDelay=(i*.06)+"s";
 
@@ -618,12 +908,18 @@ moments.forEach((moment,i)=>{
   <span class="num">Nº ${String(i+1).padStart(2,"0")}</span>
   <span class="flower">${symbols[i]}</span>
   <h2>${moment.title}</h2>
-  <span class="hint">ABRIR MOMENTO</span>
+  <span class="hint"></span>
  `;
 
- card.onclick=()=>openCard(i);
+ card.onclick=()=>handleCardClick(i);
+
  grid.appendChild(card);
 });
+
+updateCards();
+
+/* ACTUALIZAR EL ESTADO DE LAS CARTAS */
+setInterval(updateCards,15000);
 
 function formatTime(seconds){
  if(!Number.isFinite(seconds))return "0:00";
@@ -644,7 +940,77 @@ function stopAudio(){
  duration.textContent="0:00";
 }
 
-function openCard(i){
+/* CONTROL DE ACCESO A LAS CARTAS */
+function handleCardClick(i){
+ const unlocked=getUnlockedCount();
+
+ if(i<unlocked){
+  openCard(i);
+  return;
+ }
+
+ if(i===11 && unlocked>=11){
+  openPasswordModal();
+  return;
+ }
+
+ showLockedToast();
+}
+
+/* ABRIR VENTANA DE CONTRASEÑA */
+function openPasswordModal(){
+ const modalPassword=document.getElementById("passwordModal");
+
+ document.getElementById("passwordInput").value="";
+ document.getElementById("passwordError").textContent="";
+
+ modalPassword.classList.add("show");
+
+ setTimeout(()=>{
+  document.getElementById("passwordInput").focus();
+ },200);
+}
+
+/* CERRAR VENTANA DE CONTRASEÑA */
+function closePasswordModal(){
+ document.getElementById("passwordModal").classList.remove("show");
+ document.getElementById("passwordInput").value="";
+ document.getElementById("passwordError").textContent="";
+}
+
+/* COMPROBAR CONTRASEÑA */
+function checkPassword(event){
+ event.preventDefault();
+
+ const entered=document.getElementById("passwordInput").value.trim();
+ const error=document.getElementById("passwordError");
+
+ if(entered!==PASSWORD_CARTA_12){
+  error.textContent="Esa no es la contraseña. Inténtalo nuevamente.";
+  document.getElementById("passwordInput").value="";
+  return;
+ }
+
+ closePasswordModal();
+
+ /* Permitir acceso anticipado a la carta 12 */
+ openCard(11,true);
+}
+
+/* ABRIR UNA CARTA */
+function openCard(i,passwordAccess=false){
+ const unlocked=getUnlockedCount();
+
+ if(i>=unlocked && !(i===11 && passwordAccess && unlocked>=11)){
+  if(i===11 && unlocked>=11){
+   openPasswordModal();
+  }else{
+   showLockedToast();
+  }
+
+  return;
+ }
+
  stopAudio();
 
  const moment=moments[i];
@@ -654,12 +1020,12 @@ function openCard(i){
 
  document.getElementById("letterTitle").textContent=moment.title;
 
- // Mostrar el texto en párrafos independientes.
  const message=document.getElementById("letterMessage");
  message.replaceChildren();
 
  moment.paragraphs.forEach((paragraph,index)=>{
   const p=document.createElement("p");
+
   p.textContent=paragraph;
 
   if(i===11 && index>=moment.paragraphs.length-2){
@@ -669,19 +1035,15 @@ function openCard(i){
   message.appendChild(p);
  });
 
- // Preparar la canción correspondiente.
  audioTitle.textContent=songs[i].title;
  audioStatus.textContent="Preparando tu canción...";
 
  modal.classList.add("show");
  document.body.style.overflow="hidden";
 
- // Los archivos están en la raíz del repositorio.
  audio.src=encodeURIComponent(songs[i].file);
  audio.load();
 
- // El navegador puede permitir o bloquear el autoplay.
- // Si lo bloquea, el usuario puede iniciar la canción manualmente.
  const playback=audio.play();
 
  if(playback!==undefined){
@@ -754,8 +1116,25 @@ progress.addEventListener("input",()=>{
  }
 });
 
+/* CERRAR VENTANAS CON ESCAPE */
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeCard();
+ if(e.key==="Escape"){
+  closeCard();
+  closePasswordModal();
+ }
+});
+
+/* PRESENTACIÓN AUTOMÁTICA */
+window.addEventListener("load",()=>{
+ const welcome=document.getElementById("welcomeScreen");
+
+ setTimeout(()=>{
+  welcome.classList.add("hide");
+ },3800);
+
+ setTimeout(()=>{
+  welcome.remove();
+ },5100);
 });
 </script>
 
